@@ -1,0 +1,37 @@
+# Go-to-Market Strategist Agent
+
+> Go-to-Market Strategist Agent: AI GTM strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with. Free under Apache-2.0.
+
+Go-to-Market Strategist Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/go-to-market-strategist-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/go-to-market-strategist-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/skills/go-to-market-strategist-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [experiments-and-funnel.md](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/skills/go-to-market-strategist-agent/references/experiments-and-funnel.md): reference the skill loads on demand
+- [pilot-design.md](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/skills/go-to-market-strategist-agent/references/pilot-design.md): reference the skill loads on demand
+- [segments-and-channels.md](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/skills/go-to-market-strategist-agent/references/segments-and-channels.md): reference the skill loads on demand
+- [gtm-plan-template.md](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/skills/go-to-market-strategist-agent/references/gtm-plan-template.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/skills/go-to-market-strategist-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/go-to-market-strategist-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/go-to-market-strategist-agent` then `/plugin install go-to-market-strategist-agent@go-to-market-strategist-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent/blob/main/CITATION.cff): how to cite this repo

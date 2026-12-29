@@ -1,0 +1,22 @@
+{
+  "name": "go-to-market-strategist-agent",
+  "description": "An AI go-to-market strategist. Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan. Every recommendation shows its evidence, a confidence level and what would change it. Use it for a go-to-market or GTM plan, ICP definition, channel strategy, growth experiments or funnel analysis.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/go-to-market-strategist-agent",
+  "repository": "https://github.com/bhaweshtibrewal/go-to-market-strategist-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "go-to-market",
+    "agent skill",
+    "xtarvrse",
+    "GTM plan",
+    "ICP",
+    "channel strategy",
+    "growth experiments",
+    "funnel analysis",
+    "30/60/90 plan"
+  ]
+}
