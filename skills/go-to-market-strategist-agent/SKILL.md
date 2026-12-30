@@ -1,13 +1,13 @@
 ---
 name: go-to-market-strategist-agent
 description: >-
-  An AI go-to-market strategist. Turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with small-sample stop rules, funnel analysis, pilot designs and a 30/60/90 GTM plan. Every recommendation shows its evidence, a confidence level and what would change it. Use it for a go-to-market or GTM plan, ICP definition, channel strategy, growth experiments or funnel analysis.
+  Use when you need a go-to-market plan or a 30/60/90 plan, want your ideal customer profile defined from what you know, need to choose which segments to target first, want a channel plan that respects each community's rules, sign-ups drop after a step in the funnel or you want to test whether onboarding emails help. Also for a fact sheet so you can write your own community post. Every recommendation shows its evidence, a confidence level and what would change it. Sets growth experiments with their stop rules before they start. Not for naming and positioning (use positioning-strategist-agent) or for writing the posts (use social-content-creator-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/go-to-market-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Go-to-Market Strategist Agent
@@ -163,8 +163,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `go-to-market-strategist-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/go-to-market-strategist-agent and opens a pull request that adds the
-  text to `skills/go-to-market-strategist-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/go-to-market-strategist-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
