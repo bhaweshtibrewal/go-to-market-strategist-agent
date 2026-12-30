@@ -2,6 +2,15 @@
 
 All notable changes to Go-to-Market Strategist are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `scripts/first_customers.py`: from the price and the hours a week it works out per channel how many tries fit, customers by day 30 as a range, the chance of none and when to stop. It says why the other channels are left out.
+- New `references/channel-chooser.md`: channels by yearly price, five first actions for each and four messages to copy.
+- New `references/channels.csv`: the rates behind the sum. They are rules of thumb and are made to be replaced by your own counts.
+- The set-up default "100 visitors or 20 sign-ups" is gone. It clashed with the rule to judge by counts.
+- `SKILL.md` is shorter. Review by another agent is no longer a step.
+- The worked example starts with the sum. Tests run in CI.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

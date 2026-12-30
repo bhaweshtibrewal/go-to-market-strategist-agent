@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/go-to-market-strategist-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/go-to-market-strategist-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,31 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Go-to-Market Strategist Agent** is a free, open-source AI agent skill. It turns evidence into segment cards, a channel plan under each community's rules, pre-registered experiments, funnel diagnoses and pilot designs. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Five hours a week, turned into customers by day 30</h3>
+
+A price and your hours go in. Which two channels, how many tries fit and the chance of nobody come out. Part of a captured
+run of `first_customers.py`:
+
+```text
+$ python3 first_customers.py --price 29 --per month --hours 5 --buyer business
+21 hours by day 30. One customer leaves you about 139 in all.
+
+1. People you know: 40 messages in 8 hours. Customers: 0.8 to 3.2. About 36 for an hour of yours.
+   Stop after 10 messages without a reply.
+   Not for you if nobody you know has the problem.
+...
+START WITH: People you know (40 messages, 8 hours) and Partners who serve the same buyer (15 partners asked, 13 hours)
+Customers by day 30: 1.4 to 5.0. Chance of none at all: 1% to 25%, if the rates hold.
+
+Left out:
+- Visits and calls in your town: made for local buyers
+- Search ads: one click costs about 3
+- Newsletter that your buyer reads: one placement costs about 250
+- Your own articles in search: the first sign comes after about 90 days
+```
+
+The rates are rules of thumb in one file. Your own counts replace them after two weeks.
 
 <h3>A profile built from your calls</h3>
 
@@ -52,6 +77,8 @@ The decision rule is written before the test starts, so a weak result cannot be 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
+- **The sum.** `scripts/first_customers.py` turns price and hours a week into tries, customers by day 30, the chance of none and a stop line per channel.
+- **The first message.** `references/channel-chooser.md` has five first actions per channel and four messages to copy.
 The Go-to-Market Strategist agent turns evidence into choices a founder can accept or reject.
 
 1. **ICP card.** Traits, trigger events, the job, the current workaround and disqualifiers, each with evidence.
@@ -95,10 +122,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/go-to-market-strategist-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your funnel and any research already saved, then asks which segments come first and how much founder time is available. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+The skill works first and sets up later. It asks three things (price, hours a week, who buys) and answers with a sum. It can
+save your answers in `.crew/go-to-market-strategist-agent.md`, next to `.crew/profile.md` (shared by every crew member), after you agree. Say
+"reconfigure" later to change them. No secrets are stored, only environment variable names.
 
 ## How it works
 
@@ -267,6 +293,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/go-to-market-strategist-agent/SKILL.md          the workflow (Agent Skills format)
 skills/go-to-market-strategist-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
+tests/                            plain-assert tests (python3 tests/run_all.py)
+skills/go-to-market-strategist-agent/scripts/first_customers.py   hours and price into customers by day 30
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -284,6 +312,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/go-to-market-strategist-agent   # the skills-ref package installs agentskills
 ```
 

@@ -1,6 +1,6 @@
 # 30/60/90 GTM plan
 
-The most common founder ask. It sequences the ICP, segments, channels and experiments. Each line links to its card.
+One page. The channels and stop lines come from `scripts/first_customers.py`. Working alone, leave out "reviewed by" and "Pilots".
 
 ```
 GTM plan: <product> | starts <date> | owner <role> | reviewed by <role>

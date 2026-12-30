@@ -13,7 +13,7 @@ Result (filled in at the end): <figures, where from, when, the call made, the le
 
 Rules:
 
-- Write the card and get it reviewed before day one.
+- Write the card before day one.
 - Measure only from the named source.
 - Never extend without writing the reason first.
 

@@ -1,14 +1,34 @@
-# Worked example: two segment cards and one channel plan row
+# Worked example: the sum, two segment cards and one channel plan row
 
 Everything here is invented. Company B makes a small tool that turns support tickets into a weekly summary for
 product teams. The community quoted below is invented too.
+
+## The sum first
+
+The founder of Company B works alone, has 5 hours a week and charges 29 a month to businesses.
+
+```text
+$ python3 scripts/first_customers.py --price 29 --per month --hours 5 --buyer business
+21 hours by day 30. One customer leaves you about 139 in all.
+...
+START WITH: People you know (40 messages, 8 hours) and Partners who serve the same buyer (15 partners asked, 13 hours)
+Customers by day 30: 1.4 to 5.0. Chance of none at all: 1% to 25%, if the rates hold.
+```
+
+What it changed: the founder had planned four blog posts and a newsletter ad. The posts bring a first sign after about 90
+days and the ad costs about 250, so both were left out. Ten messages went out the same evening.
+
+**After two weeks.** 24 messages to people the founder knows: 9 answered, 4 talked, 0 bought. 6 support consultants asked as
+partners: 2 calls, 1 introduction, 0 bought. In the copy of `channels.csv` replies go from "30 to 60" to 38 in 100. The answer
+is not another channel. Three of the four talks said "I would need it to read our own help desk". That goes on the
+profile card as a trait below.
 
 ## ICP card
 
 ```
 Ideal customer profile: product teams of 5 to 30 people at software firms that run their own support desk
 Confidence: medium
-Traits: support desk in use; a product manager reads tickets by hand (3 of 5 discovery calls, weeks 1 to 2)
+Traits: support desk in use that we can read; a product manager reads tickets by hand (3 of 5 discovery calls, weeks 1 to 2)
 Trigger events: a new product manager joins (2 of 5 calls); ticket volume doubles after a launch (1 of 5)
 The job: "know what customers complain about without reading 300 tickets" (call 4)
 Current workaround: a weekly spreadsheet built by hand, about half a day (calls 2 and 4)
