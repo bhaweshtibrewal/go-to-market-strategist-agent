@@ -1,7 +1,7 @@
 {
   "name": "go-to-market-strategist-agent",
   "description": "Use when you need a go-to-market plan or a 30/60/90 plan, want your ideal customer profile defined from what you know, need to choose which segments to target first, want a channel plan that respects each community's rules, sign-ups drop after a step in the funnel or you want to test whether onboarding emails help. Also for a fact sheet so you can write your own community post. Every recommendation shows its evidence, a confidence level and what would change it. Sets growth experiments with their stop rules before they start. Not for naming and positioning (use positioning-strategist-agent) or for writing the posts (use social-content-creator-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
