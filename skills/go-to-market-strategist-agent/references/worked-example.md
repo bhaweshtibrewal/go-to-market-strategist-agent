@@ -9,7 +9,7 @@ product teams. The community quoted below is invented too.
 Ideal customer profile: product teams of 5 to 30 people at software firms that run their own support desk
 Confidence: medium
 Traits: support desk in use; a product manager reads tickets by hand (3 of 5 discovery calls, weeks 1 to 2)
-Trigger events: a new product manager joins; ticket volume doubles after a launch (2 of 5 calls)
+Trigger events: a new product manager joins (2 of 5 calls); ticket volume doubles after a launch (1 of 5)
 The job: "know what customers complain about without reading 300 tickets" (call 4)
 Current workaround: a weekly spreadsheet built by hand, about half a day (calls 2 and 4)
 Disqualifiers: teams with a dedicated research team (they already summarise); support outsourced to an agency
