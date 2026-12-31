@@ -19,11 +19,40 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Go-to-Market Strategist Agent** is a free, open-source AI agent skill. It turns evidence into segment cards, a channel plan under each community's rules, pre-registered experiments, funnel diagnoses and pilot designs. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Go-to-Market Strategist Agent** is a free, open-source AI agent skill. It works out which two channels fit your price and your hours, when to stop and how your own counts change the forecast. It also turns evidence into segment cards, a channel plan under each community's rules, pre-registered experiments, funnel diagnoses and pilot designs. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
 
-<h3>Five hours a week, turned into customers by day 30</h3>
+<h3>A profile built from your calls</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A profile built from your calls: quoted from the worked example" width="470">
+
+Each trait names how many calls it came from, so you see what is known and what is a guess.
+
+<br clear="all">
+
+<h3>Channels that quote their own rules</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Channels that quote their own rules: quoted from the worked example" width="470">
+
+Before you post anywhere, you see what the community's rules say, fetched that day.
+
+<br clear="all">
+
+<h3>An experiment that decides in advance</h3>
+
+<img align="right" src="assets/row-3.svg" alt="An experiment that decides in advance: quoted from the worked example" width="470">
+
+The decision rule is written before the test starts, so a weak result cannot be talked into a win.
+
+<br clear="all">
+
+**What it won't do:** naming and positioning (use the [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent)) or writing the posts (use the [Social Content Creator Agent](https://github.com/bhaweshtibrewal/social-content-creator-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+### Five hours a week, turned into customers by day 30
 
 A price and your hours go in. Which two channels, how many tries fit and the chance of nobody come out. Part of a captured
 run of `first_customers.py`:
@@ -57,35 +86,6 @@ People you know: 24 tried, 9 answered, 4 talked, 0 bought
 
 It names the step that loses people: the message, the talk, the price or the channel. Or it tells you to go on, because the
 count can still be luck.
-
-<h3>A profile built from your calls</h3>
-
-<img align="right" src="assets/row-1.svg" alt="A profile built from your calls: quoted from the worked example" width="470">
-
-Each trait names how many calls it came from, so you see what is known and what is a guess.
-
-<br clear="all">
-
-<h3>Channels that quote their own rules</h3>
-
-<img align="right" src="assets/row-2.svg" alt="Channels that quote their own rules: quoted from the worked example" width="470">
-
-Before you post anywhere, you see what the community's rules say, fetched that day.
-
-<br clear="all">
-
-<h3>An experiment that decides in advance</h3>
-
-<img align="right" src="assets/row-3.svg" alt="An experiment that decides in advance: quoted from the worked example" width="470">
-
-The decision rule is written before the test starts, so a weak result cannot be talked into a win.
-
-<br clear="all">
-
-**What it won't do:** naming and positioning (use the [Positioning Strategist Agent](https://github.com/bhaweshtibrewal/positioning-strategist-agent)) or writing the posts (use the [Social Content Creator Agent](https://github.com/bhaweshtibrewal/social-content-creator-agent)).
-
-<details>
-<summary><b>Everything it does, in full</b></summary>
 
 - **The sum.** `scripts/first_customers.py` turns price and hours a week into tries, customers by day 30, the chance of none and a stop line per channel.
 - **The first message.** `references/channel-chooser.md` has five first actions per channel and four messages to copy.
@@ -222,7 +222,7 @@ mkdir -p ~/.agents/skills && cp -R go-to-market-strategist-agent/skills/go-to-ma
 
 ### What is Go-to-Market Strategist Agent?
 
-Go-to-Market Strategist Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It turns evidence into segment cards, a channel plan under each community's rules, pre-registered experiments, funnel diagnoses and pilot designs.
+Go-to-Market Strategist Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It works out which two channels fit your price and your hours, when to stop and how your own counts change the forecast. It also turns evidence into segment cards, a channel plan under each community's rules, pre-registered experiments, funnel diagnoses and pilot designs.
 
 ### Is Go-to-Market Strategist Agent a Claude skill?
 
