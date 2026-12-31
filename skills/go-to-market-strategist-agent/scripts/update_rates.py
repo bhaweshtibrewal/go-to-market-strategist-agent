@@ -97,8 +97,7 @@ def verdict(row, c):
         return f"no step stands out. {bought} bought from {tried}, inside the range"
     if row["yes_low"] <= 0 or luck(tried, bought, row["yes_low"]) >= 0.1:
         more = max(0, math.ceil(math.log(0.1) / math.log(1 - min(row["yes_low"], 99) / 100)) - tried) if row["yes_low"] > 0 and not bought else 0
-        few = "talk is" if talked == 1 else "talks are"
-        return f"TOO EARLY for a no. {bought} bought from {tried} can be luck" + (f"; after {more} more without a buyer it is not" if more else "") + (f". {talked} {few} under {TALKS}, so it is not the price yet" if talked else "")
+        return f"TOO EARLY for a no. {bought} bought from {tried} can be luck" + (f"; after {more} more without a buyer it is not" if more else "") + (f". {talked} talk{'s are' if talked != 1 else ' is'} under {TALKS}, so it is not the price yet" if talked else "")
     return f"THE CHANNEL. {bought} bought from {tried}, under the low end of the range. Give the hours to the next one"
 
 
