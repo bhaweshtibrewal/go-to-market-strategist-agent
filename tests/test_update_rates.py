@@ -82,8 +82,8 @@ def test_luck_is_the_exact_sum():
 
 
 def test_one_talk_and_several_read_right():
-    for answered, talked, words in ((3, 1, "1 talk is under"), (9, 4, "4 talks are under")):
-        rc, said, _ = run(HEAD + f"People you know,24,{answered},{talked},0\n")
+    for counts, words in (("8,3,1,0", "1 talk is under"), ("24,9,4,0", "4 talks are under")):
+        rc, said, _ = run(HEAD + f"People you know,{counts}\n")
         assert rc == 0 and words in said, said
 
 
