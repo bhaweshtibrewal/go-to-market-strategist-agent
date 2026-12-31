@@ -11,7 +11,7 @@ usage: first_customers.py --price 29 --per month --hours 5 [--buyer business] [-
 --margin   what is left of the price in 100, after your own cost (default 80)
 --stay     months a customer stays, for a monthly price (default 6, a guess until you know)
 --channels your own copy of channels.csv. The rates in the file are rules of thumb, not measured data.
-           After two weeks put in your own counts and run it again.
+           After two weeks update_rates.py puts your own counts in.
 Exit code: 0 at least one channel fits, 1 none fits, 2 a number is missing or wrong.
 """
 import argparse
@@ -148,7 +148,7 @@ def main(argv=None):
         print("\nLeft out:")
         for name, why in out:
             print(f"- {name}: {why}")
-    print("\nThe rates are rules of thumb. Count your own for two weeks, change them in your copy of channels.csv and run it again.")
+    print("\nThe rates are rules of thumb. Count your own for two weeks (tried, answered, talked, bought), then run update_rates.py.")
     return 0 if fits else 1
 
 

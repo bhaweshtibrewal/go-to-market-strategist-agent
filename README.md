@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/go-to-market-strategist-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/go-to-market-strategist-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -46,7 +46,17 @@ Left out:
 - Your own articles in search: the first sign comes after about 90 days
 ```
 
-The rates are rules of thumb in one file. Your own counts replace them after two weeks.
+The rates are the maker's rules of thumb, so this first range is a guess. After two weeks your own counts go in:
+
+```text
+$ python3 update_rates.py counts.csv --price 29 --per month --hours 5 --buyer business
+People you know: 24 tried, 9 answered, 4 talked, 0 bought
+  customers in 100: 2 to 8 was the guess, 1.8 to 6.4 with your counts
+  loses most at: TOO EARLY for a no. 0 bought from 24 can be luck; after 90 more without a buyer it is not. [...]
+```
+
+It names the step that loses people: the message, the talk, the price or the channel. Or it tells you to go on, because the
+count can still be luck.
 
 <h3>A profile built from your calls</h3>
 
@@ -128,7 +138,7 @@ save your answers in `.crew/go-to-market-strategist-agent.md`, next to `.crew/pr
 
 ## How it works
 
-1. The skill is one folder: `skills/go-to-market-strategist-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/go-to-market-strategist-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
 4. The skill is plain Markdown: no binary, no background process and no account.
@@ -140,9 +150,8 @@ From `SKILL.md`, word for word:
 - Work in short, plain sentences.
 - Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never make up figures, customers or outcomes. Use `[DATA_NEEDED]` where a figure is missing.
-- Label every hypothesis as a hypothesis. A passing remark from a founder is a hypothesis too.
-- Never fill an evidence gap with an estimate. Ask a research agent for the fact.
-- Never write a post for a channel that bans generated text. Supply a fact sheet instead.
+- The stop line is written before the first day and is not moved. At small numbers say the count (6 of 20), not a percentage.
+- A guess is called a guess, also when it comes from the founder.
 
 </details>
 

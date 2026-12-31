@@ -18,10 +18,20 @@ Customers by day 30: 1.4 to 5.0. Chance of none at all: 1% to 25%, if the rates 
 What it changed: the founder had planned four blog posts and a newsletter ad. The posts bring a first sign after about 90
 days and the ad costs about 250, so both were left out. Ten messages went out the same evening.
 
-**After two weeks.** 24 messages to people the founder knows: 9 answered, 4 talked, 0 bought. 6 support consultants asked as
-partners: 2 calls, 1 introduction, 0 bought. In the copy of `channels.csv` replies go from "30 to 60" to 38 in 100. The answer
-is not another channel. Three of the four talks said "I would need it to read our own help desk". That goes on the
-profile card as a trait below.
+**After two weeks.** 24 messages to people the founder knows and 6 support consultants asked as partners. Nobody bought. The
+counts are in `scripts/counts.csv`:
+
+```text
+$ python3 scripts/update_rates.py scripts/counts.csv --price 29 --per month --hours 5 --buyer business --out my-channels.csv
+People you know: 24 tried, 9 answered, 4 talked, 0 bought
+  a reply in 100: 30 to 60 was the guess, 31.1 to 50.5 with your counts
+  customers in 100: 2 to 8 was the guess, 1.8 to 6.4 with your counts
+  loses most at: TOO EARLY for a no. 0 bought from 24 can be luck; after 90 more without a buyer it is not. [...]
+```
+
+The founder wanted to stop and buy an ad. Zero from 24 felt like a no and is not one. The forecast moves from "1.4 to 5.0" to "1.3 to
+4.2" customers by day 30. So nothing changes for two more weeks, except the profile: three of the four talks said "I would need it
+to read our own help desk". That goes on the card below as a trait.
 
 ## ICP card
 

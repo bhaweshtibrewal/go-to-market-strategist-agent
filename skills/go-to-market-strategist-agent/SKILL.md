@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/go-to-market-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 
@@ -44,7 +44,7 @@ Give this answer before any more questions:
 3. The stop line for each and what was left out, with the reason.
 4. The first message, ready to send, from `references/channel-chooser.md`. Fill it with what the user told you.
 
-Say it once: the rates are rules of thumb and the user's own counts replace them in two weeks. If a line "Not for you if"
+Say it once: the rates are the maker's rules of thumb, so the range is a guess until the user's own counts are in it. If a line "Not for you if"
 is true for this user, drop that channel and take the next.
 
 No Python: hours by day 30 = hours a week x 4.3. Take away the set-up, divide by the minutes for one try and multiply by the
@@ -60,7 +60,10 @@ low and the high rate in `references/channels.csv`.
    generated text is banned, give a fact sheet (`references/pilot-design.md`) and the user writes.
 4. **The plan on one page:** `references/gtm-plan-template.md`. Days 1 to 30 try two channels. Days 31 to 60 keep the one that met
    its line. Days 61 to 90 do more of it.
-5. **After two weeks** put the user's own counts into a copy of `channels.csv` and run the sum again.
+5. **After two weeks** ask for four numbers a channel: tried, answered, talked, bought. Write them to `counts.csv` and run
+   `python3 scripts/update_rates.py counts.csv` with the same price and hours, plus `--out my-channels.csv`. Say three things: how
+   the forecast moved, the step that loses the most (message, talk, price or channel) and if it is still too early. Change
+   that one step. From then on use `--channels my-channels.csv`.
 
 Other questions: a drop in the funnel or a test, `references/experiments-and-funnel.md`. A trial with one customer,
 `references/pilot-design.md`.
@@ -139,6 +142,7 @@ paths or secrets.
 - `references/worked-example.md`, `references/segments-and-channels.md`, `references/experiments-and-funnel.md`,
   `references/pilot-design.md`, `references/gtm-plan-template.md`.
 - `scripts/first_customers.py`: hours and price into customers by day 30. Needs only Python.
+- `scripts/update_rates.py`: your counts into the rates, and the step that loses people. `scripts/counts.csv` is its sample.
 
 Scripts ship with the plugin install or a clone of this repo.
 

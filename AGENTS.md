@@ -15,6 +15,7 @@ change it.
 
 - `skills/go-to-market-strategist-agent/SKILL.md`: the full workflow (the source of truth).
 - `skills/go-to-market-strategist-agent/scripts/first_customers.py`: hours and price into customers by day 30, per channel.
+- `skills/go-to-market-strategist-agent/scripts/update_rates.py`: your counts into the rates, and the step that loses people.
 - `skills/go-to-market-strategist-agent/references/channel-chooser.md`: channels by price, first five actions, messages to copy.
 - `skills/go-to-market-strategist-agent/references/channels.csv`: the rates behind the sum (rules of thumb, the user replaces them).
 - `skills/go-to-market-strategist-agent/references/`: profile and segment cards, experiments and funnel, pilots, 30/60/90 plan, worked example.
@@ -27,7 +28,8 @@ change it.
 4. Write the profile card. Mark guesses as guesses.
 5. Read the rules of a community or store today. Where generated text is banned, give a fact sheet only.
 6. Put it on one page: 30, 60 and 90 days.
-7. After two weeks run the sum again with the user's own counts.
+7. After two weeks put tried, answered, talked and bought into `counts.csv` and run `update_rates.py`. Change the one step it
+   names, or wait when it says too early.
 
 ## Self-setup
 

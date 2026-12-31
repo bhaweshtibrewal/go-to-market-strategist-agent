@@ -57,5 +57,19 @@ story yourself. 4 Stay and answer all day. 5 Ask nobody for votes.
 
 ## The two week check
 
-Write down four numbers a week per channel: tried, answered, talked, bought. After two weeks put your own rates in a copy of
-`channels.csv` and run the sum again. Change the message before the channel: ten new messages with other words cost two hours.
+Write down four numbers a channel: tried, answered, talked, bought. Then:
+
+```bash
+python3 scripts/update_rates.py counts.csv --price 29 --per month --hours 5 --buyer business --out my-channels.csv
+```
+
+| It says | Do this, and only this |
+|---|---|
+| THE MESSAGE | other first line, same people, ten new messages. That costs two hours |
+| THE STEP TO A TALK | offer two times, or ask one question they can answer in a line |
+| THE PRICE OR THE PRODUCT | read the talks at the point where the price came. The same words three times is the answer |
+| THE CHANNEL | take the hours to the next channel in the list |
+| TOO EARLY | go on. Changing now teaches you nothing |
+
+The guess of the maker fades as your counts grow: ten tries move it a little, a hundred nearly all the way. After you change
+the words, start a new count.

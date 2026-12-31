@@ -2,6 +2,12 @@
 
 All notable changes to Go-to-Market Strategist are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: `scripts/update_rates.py` puts your own counts (tried, answered, talked, bought) into the rates. A few counts move the maker's guess a little, a hundred nearly all the way. It shows how the forecast moved and writes your own `channels.csv`.
+- New: it names the step that loses the most people (the message, the talk, the price or the channel), or says that it is too early because so few can be luck.
+- The first forecast now says plainly that its rates are the maker's guess.
+
 ## v0.5.0
 
 - New `scripts/first_customers.py`: from the price and the hours a week it works out per channel how many tries fit, customers by day 30 as a range, the chance of none and when to stop. It says why the other channels are left out.
