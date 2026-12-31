@@ -2,6 +2,11 @@
 
 All notable changes to Go-to-Market Strategist are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- Fixed: `update_rates.py` stopped with a syntax error on Python 3.9 to 3.11, the Python that comes with a Mac included. Thank you to chachu03, who found the line and showed a repair.
+- New test: every script of this agent has to be readable by Python 3.9.
+
 ## v0.6.1
 
 Fixes to `update_rates.py`.

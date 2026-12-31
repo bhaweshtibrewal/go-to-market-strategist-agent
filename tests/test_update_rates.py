@@ -79,3 +79,31 @@ def test_luck_is_the_exact_sum():
                 p = min(rate / 100, 0.999999)
                 exact = sum(math.comb(tried, k) * p ** k * (1 - p) ** (tried - k) for k in range(hits + 1))
                 assert abs(u.luck(tried, hits, rate) - exact) < 1e-9, (tried, hits, rate)
+
+
+def test_one_talk_and_several_read_right():
+    for answered, talked, words in ((3, 1, "1 talk is under"), (9, 4, "4 talks are under")):
+        rc, said, _ = run(HEAD + f"People you know,24,{answered},{talked},0\n")
+        assert rc == 0 and words in said, said
+
+
+def test_every_script_reads_on_python_3_9():
+    """Before Python 3.12 a quote inside the braces of an f-string must differ from the quote around it."""
+    import io as _io
+    import tokenize
+    start, end = getattr(tokenize, "FSTRING_START", None), getattr(tokenize, "FSTRING_END", None)
+    for path in sorted(S.glob("*.py")):
+        text = path.read_text(encoding="utf-8")
+        compile(text, str(path), "exec")
+        if start is None:
+            continue  # this Python is older than 3.12: compile() has already said no
+        around = []
+        for tok in tokenize.generate_tokens(_io.StringIO(text).readline):
+            if tok.type == end:
+                around.pop()
+            elif tok.type in (start, tokenize.STRING):
+                quote = tok.string.lstrip("rRbBfFuU")
+                quote = quote[:3] if quote[:3] in ('"""', "\'\'\'") else quote[:1]
+                assert quote not in around, f"{path.name}:{tok.start[0]} needs Python 3.12"
+                if tok.type == start:
+                    around.append(quote)
