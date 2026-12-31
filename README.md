@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Go-to-Market Strategist Agent: Segment cards, channel plans and pre-registered experiments. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Go-to-Market Strategist Agent: Find your first customers: which two channels fit your price and your hours. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Go-to-Market Strategist Agent: AI GTM strategy agent
 
-<h3>Pick your first customer segment and write down what would prove you wrong.</h3>
+<h3>Find your first customers: which two channels fit your price and your hours.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a segment backed by one call out of five is ranked below the one with more evidence." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of first_customers.py: two channels to start with, the messages that fit in the hours, when to stop and the chance of no customer." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A profile built from your calls</h3>
+<h3>Your own counts replace the guess</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A profile built from your calls: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Your own counts replace the guess: a captured run" width="470">
 
-Each trait names how many calls it came from, so you see what is known and what is a guess.
+The first rates are rules of thumb. After two weeks your numbers go in and the range moves.
 
 <br clear="all">
 
-<h3>Channels that quote their own rules</h3>
+<h3>A first message that sells nothing</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Channels that quote their own rules: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="A first message that sells nothing: quoted from the worked example" width="470">
 
-Before you post anywhere, you see what the community's rules say, fetched that day.
+Four messages to copy, one for each way in.
 
 <br clear="all">
 
@@ -100,6 +100,21 @@ The Go-to-Market Strategist agent turns evidence into choices a founder can acce
 6. **30/60/90 GTM plan.** Learn, focus and repeat, with an exit check at the end of each phase.
 
 A worked invented example ships in `references/worked-example.md`.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/go-to-market-strategist-agent
+cd go-to-market-strategist-agent/skills/go-to-market-strategist-agent
+python3 scripts/first_customers.py --price 29 --per month --hours 5 --buyer business | grep -A 2 -E "^1|^2|^START"
+python3 scripts/update_rates.py scripts/counts.csv --price 29 --per month --hours 5 --buyer business | head -3
+```
 
 </details>
 
