@@ -1,6 +1,6 @@
 # Go-to-Market Strategist Agent
 
-> Go-to-Market Strategist Agent: AI GTM strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns evidence into choices a founder can accept or reject: an ICP card, segment cards, a channel plan built on each community's quoted rules, pre-registered growth experiments with. Free under Apache-2.0.
+> Go-to-Market Strategist Agent: AI GTM strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find your first customers: which two channels fit your price and your hours. Every recommendation shows its evidence, a confidence level and what would change it. Sets growth experiments with their stop rules before they start. Free under Apache-2.0.
 
 Go-to-Market Strategist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/go-to-market-strategist-agent. Apache-2.0. See NOTICE.
