@@ -76,7 +76,10 @@ def blend(low, high, tried, hits):
 def luck(tried, hits, rate):
     """The chance of this few hits, or fewer, if the rate (in 100) were true."""
     p = min(rate / 100, 0.999999)
-    return sum(math.comb(tried, k) * p ** k * (1 - p) ** (tried - k) for k in range(min(hits, tried) + 1))
+    if p <= 0 or hits >= tried:
+        return 1.0
+    ways = lambda k: math.lgamma(tried + 1) - math.lgamma(k + 1) - math.lgamma(tried - k + 1)  # as a logarithm: the number itself is too large
+    return min(1.0, sum(math.exp(ways(k) + k * math.log(p) + (tried - k) * math.log(1 - p)) for k in range(hits + 1)))
 
 
 def verdict(row, c):

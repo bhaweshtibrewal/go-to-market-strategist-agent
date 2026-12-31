@@ -2,6 +2,12 @@
 
 All notable changes to Go-to-Market Strategist are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+Fixes to `update_rates.py`.
+
+- Fixed: the counts of a real mailing, for example 5,000 tried and 200 answered, stopped the script with an error trace. The results for smaller counts stay the same.
+
 ## v0.6.0
 
 - New: `scripts/update_rates.py` puts your own counts (tried, answered, talked, bought) into the rates. A few counts move the maker's guess a little, a hundred nearly all the way. It shows how the forecast moved and writes your own `channels.csv`.

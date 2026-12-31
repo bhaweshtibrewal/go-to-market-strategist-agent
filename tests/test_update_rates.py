@@ -64,3 +64,18 @@ def test_hard_inputs():
 
 def test_two_rows_of_one_channel_are_added():
     assert "24 tried, 9 answered" in run(HEAD + "People you know,14,5,2,0\npeople you know,10,4,2,0\n")[1]
+
+
+def test_the_counts_of_a_real_mailing():
+    rc, said, _ = run(HEAD + "People you know,5000,200,20,1\n")
+    assert rc == 0 and "5000 tried" in said and "loses most at:" in said, said
+
+
+def test_luck_is_the_exact_sum():
+    import math
+    for tried in (1, 7, 60, 400):
+        for hits in (0, 1, tried // 3, tried):
+            for rate in (0, 0.5, 12, 50, 99, 100, 300):
+                p = min(rate / 100, 0.999999)
+                exact = sum(math.comb(tried, k) * p ** k * (1 - p) ** (tried - k) for k in range(hits + 1))
+                assert abs(u.luck(tried, hits, rate) - exact) < 1e-9, (tried, hits, rate)
