@@ -2,9 +2,11 @@
 
 All notable changes to Go-to-Market Strategist are listed here. Versions follow semantic versioning.
 
-## Unreleased
+## v0.8.0
 
 - update_rates.py runs on Python 3.9 to 3.11. Thanks to chachu03, pull request 1.
+- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
+- The checks on GitHub also run on Python 3.9, the Python that comes with a Mac.
 
 ## v0.7.0
 
