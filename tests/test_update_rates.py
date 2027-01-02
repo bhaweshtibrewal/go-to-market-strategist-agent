@@ -107,3 +107,10 @@ def test_every_script_reads_on_python_3_9():
                 assert quote not in around, f"{path.name}:{tok.start[0]} needs Python 3.12"
                 if tok.type == start:
                     around.append(quote)
+
+
+def test_more_answers_than_tries_is_stopped():
+    # one message gets at most one reply; it used to slip into the launch-day branch
+    assert run(HEAD + "People you know,3,5,1,0\n")[0] == 2
+    assert run(HEAD + "Launch day on one site,1,80,12,0\n")[0] == 0  # sign-ups on one launch can be many
+    assert run(HEAD + "Answers in communities,10,30,2,0\n")[0] == 0  # one good answer brings many visits

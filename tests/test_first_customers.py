@@ -73,3 +73,28 @@ def test_bad_tables_are_named():
     assert "row 2, column yes_low" in run(BASE, HEAD + ROW.format("A").replace(",2,8,", ",two,8,"))[1]
     assert "low rate is above" in run(BASE, HEAD + ROW.format("A").replace(",2,8,", ",9,8,"))[1]
     assert 'Friends, "old" ones: 40' in run(BASE, HEAD + ROW.format('"Friends, ""old"" ones"'))[1]
+
+
+def test_a_bad_table_is_a_wrong_input_not_nothing_fits():
+    # exit 1 means "no channel fits"; a broken table must say 2, as the usage line promises
+    for table in ("", "channel,buyer\na,any\n", HEAD + ROW.format("A").replace(",2,8,", ",two,8,")):
+        assert run(BASE, table)[0] == 2, table
+    assert run(BASE + "|--channels|/no/such/file.csv")[0] == 2
+
+
+def test_the_value_of_a_customer_says_when_it_is_a_guess():
+    said = run(BASE)[1]
+    assert "is a guess: 80 in 100 left after cost and a stay of 6 months" in said, said
+    said = run(BASE + "|--stay|12|--margin|70")[1]
+    assert "a guess" not in said and "about 244 in all." in said, said
+    said = run("--price|500|--per|once|--hours|5")[1]
+    assert "6 months" not in said and "is a guess: 80 in 100" in said, said
+
+
+def test_the_readme_capture_matches_a_run_on_the_shipped_table():
+    block = (ROOT / "README.md").read_text(encoding="utf-8").split("```text\n$ python3 first_customers.py --price 29 --per month --hours 5 --buyer business\n")[1].split("```")[0]
+    said = run(BASE + "|--buyer|business")[1]
+    for line in block.splitlines():
+        if line.strip() and line.strip() != "...":
+            assert line in said, line
+

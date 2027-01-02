@@ -12,7 +12,7 @@ usage: first_customers.py --price 29 --per month --hours 5 [--buyer business] [-
 --stay     months a customer stays, for a monthly price (default 6, a guess until you know)
 --channels your own copy of channels.csv. The rates in the file are rules of thumb, not measured data.
            After two weeks update_rates.py puts your own counts in.
-Exit code: 0 at least one channel fits, 1 none fits, 2 a number is missing or wrong.
+Exit code: 0 at least one channel fits, 1 none fits, 2 a number or the channels table is missing or wrong.
 """
 import argparse
 import csv
@@ -39,25 +39,30 @@ def above(text):
     return v
 
 
+def bad(message):
+    print(f"first_customers: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
 def load(path):
     try:
         with open(path, newline="", encoding="utf-8-sig") as fh:
             rows = list(csv.DictReader(fh))
     except (OSError, UnicodeDecodeError) as e:
-        raise SystemExit(f"first_customers: cannot read {path}: {e}")
+        bad(f"cannot read {path}: {e}")
     if not rows:
-        raise SystemExit(f"first_customers: {path} has no channels in it")
+        bad(f"{path} has no channels in it")
     gone = [c for c in ["channel", "buyer", "one", "action", "sign", "fails_when"] + NUMERIC if c not in rows[0]]
     if gone:
-        raise SystemExit(f"first_customers: {path} has no column named " + ", ".join(gone))
+        bad(f"{path} has no column named " + ", ".join(gone))
     for n, r in enumerate(rows, 2):
         for c in NUMERIC:
             try:
                 r[c] = num(r[c] or "")
             except argparse.ArgumentTypeError as e:
-                raise SystemExit(f"first_customers: row {n}, column {c}: {e}")
+                bad(f"row {n}, column {c}: {e}")
         if r["yes_low"] > r["yes_high"] or r["signs_low"] > r["signs_high"] or not r["minutes_each"]:
-            raise SystemExit(f"first_customers: row {n}: a low rate is above its high rate, or minutes_each is 0")
+            bad(f"row {n}: a low rate is above its high rate, or minutes_each is 0")
     return rows
 
 
@@ -98,6 +103,19 @@ def plan(rows, year, first, hours, buyer="any", cash=0.0, days=30.0):
     return fits, out, total
 
 
+def defaults(a):
+    """Fill --margin and --stay when not given, and name the guess that fills them."""
+    said = []
+    if a.margin is None:
+        a.margin = 80.0
+        said.append("80 in 100 left after cost")
+    if a.stay is None:
+        a.stay = 6.0
+        if a.per == "month":
+            said.append("a stay of 6 months")
+    return f"What one customer leaves you is a guess: {' and '.join(said)}. Set --margin and --stay to your own." if said else ""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--price", type=above, required=True)
@@ -106,10 +124,11 @@ def main(argv=None):
     ap.add_argument("--buyer", choices=["business", "local", "any"], default="any")
     ap.add_argument("--cash", type=num, default=0.0)
     ap.add_argument("--days", type=above, default=30.0)
-    ap.add_argument("--margin", type=above, default=80.0)
-    ap.add_argument("--stay", type=above, default=6.0)
+    ap.add_argument("--margin", type=above)
+    ap.add_argument("--stay", type=above)
     ap.add_argument("--channels", default=str(TABLE))
     a = ap.parse_args(argv)
+    guess = defaults(a)
     if a.margin > 100:
         ap.error("--margin is more than 100 in 100")
     if a.hours > 100:
@@ -149,6 +168,8 @@ def main(argv=None):
         for name, why in out:
             print(f"- {name}: {why}")
     print("\nThe rates are rules of thumb. Count your own for two weeks (tried, answered, talked, bought), then run update_rates.py.")
+    if guess:
+        print(guess)
     return 0 if fits else 1
 
 

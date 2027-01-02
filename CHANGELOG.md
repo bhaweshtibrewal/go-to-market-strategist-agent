@@ -2,6 +2,14 @@
 
 All notable changes to Go-to-Market Strategist are listed here. Versions follow semantic versioning.
 
+## v0.8.2
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `first_customers.py` stopped with exit 1 on a broken channels table, the code that means "no channel fits". A missing, empty or wrong table now exits 2, as the usage line says.
+- Fixed: `update_rates.py` took more answers than tries for a channel where one try gets at most one sign (a reply, a call, a second talk, a lead). It now stops and asks you to check the counts. Launch counts and community answers can still bring many signs from one try.
+- New: when you leave out `--margin` or `--stay`, `first_customers.py` ends with one line that names the guess it used for what a customer leaves you.
+
 ## v0.8.1
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

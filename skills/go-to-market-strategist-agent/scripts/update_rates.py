@@ -22,6 +22,7 @@ spec = importlib.util.spec_from_file_location("first_customers", pathlib.Path(__
 fc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fc)
 TALKS = 10  # talks before "nobody bought" says something about the price. A rule of thumb
+ONE_EACH = ("a reply", "a call", "a second talk", "a lead")  # signs that only the person tried can give, at most one each
 
 
 def stop(message):
@@ -117,11 +118,12 @@ def main(argv=None):
     ap.add_argument("--buyer", choices=["business", "local", "any"], default="any")
     ap.add_argument("--cash", type=fc.num, default=0.0)
     ap.add_argument("--days", type=fc.above, default=30.0)
-    ap.add_argument("--margin", type=fc.above, default=80.0)
-    ap.add_argument("--stay", type=fc.above, default=6.0)
+    ap.add_argument("--margin", type=fc.above)
+    ap.add_argument("--stay", type=fc.above)
     ap.add_argument("--channels", default=str(fc.TABLE))
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    fc.defaults(a)
     if a.out and pathlib.Path(a.out).exists():
         stop(f"{a.out} exists. Name a new file")
     old = fc.load(a.channels)
@@ -131,7 +133,7 @@ def main(argv=None):
         r2 = dict(r)
         if r["channel"] in counts:
             tried, answered, talked, bought = c = counts[r["channel"]]
-            if bought > tried and r["yes_high"] <= 100 or talked > answered and r["signs_high"] <= 100:
+            if bought > tried and r["yes_high"] <= 100 or (talked > answered or answered > tried and r["sign"] in ONE_EACH) and r["signs_high"] <= 100:
                 stop(f"{r['channel']}: more people at a later step than before it. Check the counts")
             r2["signs_low"], r2["signs_high"] = blend(r["signs_low"], r["signs_high"], tried, answered)
             r2["yes_low"], r2["yes_high"] = blend(r["yes_low"], r["yes_high"], tried, bought)

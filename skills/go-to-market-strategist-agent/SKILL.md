@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/go-to-market-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.8.1"
+  version: "0.8.2"
 ---
 
 
