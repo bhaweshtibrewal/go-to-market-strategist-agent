@@ -2,6 +2,10 @@
 
 All notable changes to Go-to-Market Strategist are listed here. Versions follow semantic versioning.
 
+## v0.8.1
+
+- The public text no longer names specific AI tools: it says any AI assistant or agent.
+
 ## v0.8.0
 
 - update_rates.py runs on Python 3.9 to 3.11. Thanks to chachu03, pull request 1.
